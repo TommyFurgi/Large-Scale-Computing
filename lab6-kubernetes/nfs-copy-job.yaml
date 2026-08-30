@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nfs-content-initializer
+spec:
+  template:
+    spec:
+      containers:
+      - name: copy-container
+        image: busybox
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            echo "Initializing shared storage..."
+            echo "<h1>Welcome to the Shared NFS Website</h1><p>Created by a K8s Job at $(date)</p>" > /mnt/data/index.html
+            echo "Done!"
+        volumeMounts:
+        - name: nfs-storage
+          mountPath: /mnt/data
+      restartPolicy: Never
+      volumes:
+      - name: nfs-storage
+        persistentVolumeClaim:
+          claimName: nfs-test-pvc
+  backoffLimit: 2

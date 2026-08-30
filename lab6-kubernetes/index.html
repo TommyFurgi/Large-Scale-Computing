@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFS Cluster Storage</title>
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #1e2127, #000000);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+            text-align: center;
+            max-width: 500px;
+        }
+        h1 { color: #61dafb; margin-bottom: 0.5rem; letter-spacing: 1px; }
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(0, 255, 150, 0.2);
+            color: #00ff96;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #00ff96;
+        }
+        #clock {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fabb61;
+            margin-top: 1rem;
+        }
+        hr { border: 0; height: 1px; background: linear-gradient(to right, transparent, #61dafb, transparent); margin: 2rem 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="status">● CLUSTER STORAGE ACTIVE</div>
+        <h1>NFS Verified</h1>
+        <p>This content is being served from a <strong>Persistent Volume</strong> shared across your Kubernetes cluster.</p>
+        <hr>
+        <div id="clock">Loading current time...</div>
+        <p style="font-size: 0.9rem; color: #888;">Rendered via Nginx on Minikube</p>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>

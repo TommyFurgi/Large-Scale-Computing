@@ -1,0 +1,57 @@
+# Archives and binaries
+*.zip
+*.rar
+*.exe
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Java / Maven
+target/
+*.class
+log/
+*.log
+
+# Node
+node_modules/
+
+# IDE and OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AWS / secrets
+.aws/
+*.pem
+.env
+.env.*
+
+# Docker
+.docker/
+
+# SLURM job outputs
+*.out
+output_*.txt
+
+# Lab 3 — intermediate render frames
+lab3-slurm-part2/assignment/animation/
+
+# Lambda layer build artifacts
+deploy/lambda-layer/
+
+# Temporary / scratch files
+/tmp/
+*.tmp
+
+# AI tooling
+CLAUDE.md
